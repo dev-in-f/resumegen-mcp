@@ -21,10 +21,10 @@ USER root
 
 COPY pyproject.toml uv.lock README.md ./
 RUN --mount=type=cache,target=/root/.cache/uv \
-    uv sync --frozen --no-dev --no-install-project
+    uv sync --locked --no-dev --no-install-project
 
 COPY main.py ./
-RUN uv sync --frozen --no-dev && chown -R mcp:mcp /app
+RUN uv sync --locked --no-dev && chown -R mcp:mcp /app
 
 USER mcp
 
